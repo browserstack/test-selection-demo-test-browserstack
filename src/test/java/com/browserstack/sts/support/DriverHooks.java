@@ -14,7 +14,7 @@ public class DriverHooks {
     }
 
     public static String baseUrl() {
-        return System.getProperty("app.url", "https://demo-app-sts.surge.sh");
+        return System.getProperty("app.url", "https://demo-app-sts-v2.surge.sh");
     }
 
     @Before

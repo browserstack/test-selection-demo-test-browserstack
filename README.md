@@ -1,12 +1,13 @@
 # cucumber-junit4-sts-demo
 
 Sample for Smart Test Selection (STS) on **Cucumber + JUnit 4** with the BrowserStack Java SDK (PTAAA-960).
-Test cases: `../cj4-sts-test-cases.csv`.
+Test cases mirror the `testng-automate` / `pytest-automate` branches (same 32 cases, same app areas).
 
 ## Layout
-- `src/test/resources/features/*.feature` — 6 features, each mapped (header comment) to one source area of
-  [test-selection-demo-app-browserstack](https://github.com/browserstack/test-selection-demo-app-browserstack),
-  so a change in that area should select only that feature.
+- `src/test/resources/features/<area>/*.feature` — 32 features, one per TestNG test class on `testng-automate`
+  (auth, cart, checkout, hero, orderhistory, product, profile, scenarios), against
+  [test-selection-demo-app-browserstack](https://github.com/browserstack/test-selection-demo-app-browserstack).
+- `steps/` — step definitions ported from `BaseUiTest` and the TestNG tests.
 - `runners/PrimaryRunnerTest` — `classpath:features`, tags `not @wip`, json/junit plugins.
 - `runners/SecondaryRunnerTest` — relative path, `@shop` only; runs with `-Pmulti-runner`.
 
