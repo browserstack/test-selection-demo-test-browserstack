@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.browserstack</groupId>
+  <artifactId>cucumber-junit4-sts-demo</artifactId>
+  <version>1.0.0</version>
+  <name>Cucumber JUnit4 Smart Test Selection demo</name>
+
+  <properties>
+    <maven.compiler.source>11</maven.compiler.source>
+    <maven.compiler.target>11</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Override for the version matrix: -Dcucumber.version=7.2.3 / -Djunit.version=4.12 -->
+    <cucumber.version>7.34.9</cucumber.version>
+    <junit.version>4.13.2</junit.version>
+    <selenium.version>4.27.0</selenium.version>
+    <browserstack-sdk.version>LATEST</browserstack-sdk.version>
+    <surefire.version>3.2.5</surefire.version>
+    <!-- Surefire fork matrix: -Dsurefire.forkCount=2 -Dsurefire.reuseForks=false -->
+    <surefire.forkCount>1</surefire.forkCount>
+    <surefire.reuseForks>true</surefire.reuseForks>
+    <runner.includes>**/PrimaryRunnerTest.java</runner.includes>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>io.cucumber</groupId>
+      <artifactId>cucumber-java</artifactId>
+      <version>${cucumber.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.cucumber</groupId>
+      <artifactId>cucumber-junit</artifactId>
+      <version>${cucumber.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.seleniumhq.selenium</groupId>
+      <artifactId>selenium-java</artifactId>
+      <version>${selenium.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.browserstack</groupId>
+      <artifactId>browserstack-java-sdk</artifactId>
+      <version>${browserstack-sdk.version}</version>
+      <scope>compile</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <!-- exposes ${com.browserstack:browserstack-java-sdk:jar} for the javaagent -->
+        <artifactId>maven-dependency-plugin</artifactId>
+        <version>3.6.1</version>
+        <executions>
+          <execution>
+            <id>getClasspathFilenames</id>
+            <goals><goal>properties</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>${surefire.version}</version>
+        <configuration>
+          <includes><include>${runner.includes}</include></includes>
+          <forkCount>${surefire.forkCount}</forkCount>
+          <reuseForks>${surefire.reuseForks}</reuseForks>
+          <argLine>-javaagent:${com.browserstack:browserstack-java-sdk:jar}</argLine>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <!-- Multi-runner case: both @RunWith(Cucumber.class) runners execute -->
+      <id>multi-runner</id>
+      <properties><runner.includes>**/*RunnerTest.java</runner.includes></properties>
+    </profile>
+  </profiles>
+</project>
