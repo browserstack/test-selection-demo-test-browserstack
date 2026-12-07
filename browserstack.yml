@@ -1,0 +1,30 @@
+# Credentials: export BROWSERSTACK_USERNAME / BROWSERSTACK_ACCESS_KEY. Never commit them here.
+projectName: STS Cucumber JUnit4 Demo
+buildName: STS Cucumber JUnit4 Demo Build
+buildIdentifier: '#${BUILD_NUMBER}'
+framework: cucumber-junit4
+source: cucumber-junit4-sts-demo:local-sdk:v1.0
+
+platforms:
+  - os: Windows
+    osVersion: 11
+    browserName: Chrome
+    browserVersion: latest
+parallelsPerPlatform: 1
+
+browserstackLocal: false
+debug: false
+networkLogs: false
+consoleLogs: errors
+logLevel: debug
+
+# Test Reporting (required for Smart Test Selection)
+testObservability: true
+
+testOrchestrationOptions:
+  runSmartSelection:
+    enabled: true
+    mode: 'relevantOnly'
+    source: 'test-selection.json'
+  # CJ4-STS-028/029 (rerunPreviouslyFailed + STS): add the rerun key here using the exact
+  # name documented by the SDK build under test.
